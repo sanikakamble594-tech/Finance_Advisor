@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Invoice Generator – Java Project</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f9fafc;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background: #4f46e5;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 2.5em;
+    }
+    .container {
+      max-width: 960px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+    .section {
+      margin-bottom: 40px;
+    }
+    .section h2 {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+      color: #4f46e5;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    ul {
+      padding-left: 20px;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    pre {
+      background: #eef1f5;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85em;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #4f46e5;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #3730a3;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Invoice Generator</h1>
+    <p>Java OOP Console Application</p>
+  </header>
+
+  <div class="container">
+    <div class="section">
+      <h2>💡 Overview</h2>
+      <div class="card">
+        <p>This project is a Java-based console application that allows freelancers to generate invoices for their clients. It uses Object-Oriented Programming principles like encapsulation and composition to structure the logic cleanly.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🧱 Features</h2>
+      <div class="card">
+        <ul>
+          <li>Enter client name and email</li>
+          <li>Add multiple services with rate and quantity</li>
+          <li>Calculate subtotal, GST (18%), and total</li>
+          <li>Print a formatted invoice in the console</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>📄 Full Java Code</h2>
+      <div class="card">
+        <pre><code>import java.util.*;
+
+public class InvoiceApp {
+
+    static class Client {
+        private String name;
+        private String email;
+
+        public Client(String name, String email) {
+            this.name = name;
+            this.email = email;
+        }
+
+        public String getName() { return name; }
+        public String getEmail() { return email; }
+    }
+
+    static class Service {
+        private String description;
+        private double rate;
+        private int quantity;
+
+        public Service(String description, double rate, int quantity) {
+            this.description = description;
+            this.rate = rate;
+            this.quantity = quantity;
+        }
+
+        public double getTotal() {
+            return rate * quantity;
+        }
+
+        public String getDescription() { return description; }
+        public double getRate() { return rate; }
+        public int getQuantity() { return quantity; }
+    }
+
+    static class Invoice {
+        private Client client;
+        private List&lt;Service&gt; services;
+        private double taxRate = 0.18;
+
+        public Invoice(Client client, List&lt;Service&gt; services) {
+            this.client = client;
+            this.services = services;
+        }
+
+        public double calculateSubtotal() {
+            double subtotal = 0;
+            for (Service s : services) {
+                subtotal += s.getTotal();
+            }
+            return subtotal;
+        }
+
+        public double calculateTotal() {
+            double subtotal = calculateSubtotal();
+            return subtotal + (subtotal * taxRate);
+        }
+
+        public void printInvoice() {
+            System.out.println("\n----- INVOICE -----");
+            System.out.println("Client: " + client.getName());
+            System.out.println("Email: " + client.getEmail());
+            System.out.println("\nServices:");
+            for (Service s : services) {
+                System.out.printf("- %s: ₹%.2f x %d = ₹%.2f\n",
+                    s.getDescription(), s.getRate(), s.getQuantity(), s.getTotal());
+            }
+            System.out.printf("\nSubtotal: ₹%.2f\n", calculateSubtotal());
+            System.out.printf("Tax (18%% GST): ₹%.2f\n", calculateSubtotal() * taxRate);
+            System.out.printf("Total: ₹%.2f\n", calculateTotal());
+            System.out.println("-------------------");
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter client name: ");
+        String name = scanner.nextLine();
+        System.out.print("Enter client email: ");
+        String email = scanner.nextLine();
+        Client client = new Client(name, email);
+
+        List&lt;Service&gt; services = new ArrayList&lt;&gt;();
+        System.out.print("How many services did you provide? ");
+        int count = scanner.nextInt();
+        scanner.nextLine();
+
+        for (int i = 0; i &lt; count; i++) {
+            System.out.println("\nService #" + (i + 1));
+            System.out.print("Description: ");
+            String desc = scanner.nextLine();
+            System.out.print("Rate (₹): ");
+            double rate = scanner.nextDouble();
+            System.out.print("Quantity: ");
+            int qty = scanner.nextInt();
+            scanner.nextLine();
+
+            services.add(new Service(desc, rate, qty));
+        }
+
+        Invoice invoice = new Invoice(client, services);
+        invoice.printInvoice();
+    }
+}
+</code></pre>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🔗 GitHub Repository</h2>
+      <div class="card">
+        <p>View the full source code and instructions:</p>
+        <a href="https://github.com/yourusername/invoice-generator" class="btn">View on GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Your Name. Built with ❤️ in Java.
+  </footer>
+
+</body>
+</html>
