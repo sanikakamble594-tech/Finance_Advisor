@@ -1,14 +1,12 @@
 package library.bean;
 
-public class Book extends WrittenItem {
-    
-    Book(int id , String title , int numCopies,String author)
-    {
-        super(id,title,numCopies,author);
+public class BOOK extends WrittenItem {
+    public BOOK(int id, String title, int numCopies, String author) {
+        super(id, title, numCopies, author);
     }
+
     @Override
-    void Print()
-    {
-        System.out.println("[Book]"+toString());
+    public void print() {
+        System.out.println("[Book] " + toString());
     }
 }

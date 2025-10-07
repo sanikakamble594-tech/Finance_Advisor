@@ -1,0 +1,42 @@
+package com.library.service;
+
+import com.library.bean.Item;
+import com.library.bean.LibraryOperation;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class LibraryManager implements LibraryOperation {
+    private List<Item> items = new ArrayList<>();
+
+    @Override
+    public void addNewItem(Item item) {
+        items.add(item);
+        System.out.println("Item added: " + item);
+    }
+
+    @Override
+    public void displayAllItems() {
+        for (Item item : items) {
+            item.print();
+        }
+    }
+
+    @Override
+    public void removeItem(int id) {
+        items.removeIf(item -> item.getId() == id);
+        System.out.println("Item with ID " + id + " removed.");
+    }
+
+    @Override
+    public Item searchItem(int id) {
+        for (Item item : items) {
+            if (item.getId() == id) {
+                System.out.println("Item found: " + item);
+                return item;
+            }
+        }
+        System.out.println("Item with ID " + id + " not found.");
+        return null;
+    }
+}
