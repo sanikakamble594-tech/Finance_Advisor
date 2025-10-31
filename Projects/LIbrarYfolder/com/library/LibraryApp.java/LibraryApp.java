@@ -1,7 +1,7 @@
 package com.library;
 
-import com.library.bean.*;
-import com.library.service.LibraryManager;
+import com.Library.bean.*;
+import com.Library.service.LibraryManager;
 
 import java.util.Scanner;
 

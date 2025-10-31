@@ -1,4 +1,4 @@
-package library.bean;
+package bean.library.bean;
 
 public abstract class Item {
     private int id;
